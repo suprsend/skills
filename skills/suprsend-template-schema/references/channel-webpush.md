@@ -27,6 +27,7 @@ For variants with `channel: "webpush"`.
 | buttons | array | No |  |
 | extra_payload | object | No | extra payload. dict of key-value pairs |
 | ttl | any | No | push message time-to-live. Optional. Stored null when missing or empty. Send-time default is 1h when stored null |
+| urgency | string | No | push message urgency (RFC 8030 section 5.3). Static value only. |
 
 `header` (max 500 characters) and `body` (max 4000 characters) are required — longer values fail validation on save.
 

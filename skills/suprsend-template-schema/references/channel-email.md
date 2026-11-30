@@ -18,7 +18,7 @@ For variants with `channel: "email"`.
 | reply_to | string | No |  |
 | subject | string | Yes |  |
 | body | any | Yes |  |
-| headers | array | No | Optional per-message custom email headers (for example In-Reply-To and References for Gmail/Outlook threading). At most 5 headers. Name and value are required and must not be blank. Values are Handlebars template strings, same as subject, at most 900 characters. |
+| headers | array | No | Optional per-message email headers for Gmail/Outlook threading. Only In-Reply-To and References are allowed, at most once each. Name and value are required and must not be blank. Values are Handlebars template strings, same as subject, at most 900 characters. |
 
 `subject` and `body` are required. `templating_language` is fixed to `handlebars` — use `{{ variable }}` and standard Handlebars helpers inside string fields. Keep `{{ }}` in the HTML (safe by default). `subject`, `preheader` and the plain-text part aren't HTML, so escaping isn't needed there: use `{{{ variable }}}` (`{{ }}` would deliver `O&#x27;Brien`).
 
@@ -28,8 +28,8 @@ For variants with `channel: "email"`.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| name | string | Yes | Required, non-blank RFC 5322 field-name token. |
-| value | string | Yes | Required, non-blank Handlebars template string for the header value, at most 900 characters. Must not contain CR or LF. |
+| name | string | Yes | Allowed header name. Only In-Reply-To and References. |
+| value | string | Yes | Required, non-blank Handlebars template string for the header value, at most 900 characters. Must not contain CR or LF. In-Reply-To is one message id in angle brackets, for example <message-id>. References is one or more message ids in angle brackets, separated by spaces, for example <message-id> <message-id>. |
 
 - `value` is a Handlebars string like `subject` (max 900 characters, single line). It isn't HTML, so use `{{{ variable }}}`.
 - Header names must be unique (case-insensitive).
