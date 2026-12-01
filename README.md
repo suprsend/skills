@@ -31,7 +31,7 @@ Skills are not hand-maintained — they're generated from templates by a TypeScr
 
 ### Prerequisites
 
-- Node.js >= 20
+- Node.js >= 22.12
 - `ANTHROPIC_API_KEY` environment variable (only if the skill uses `claude` type sources)
 - `GITHUB_TOKEN` environment variable (optional) — authenticates the CLI-skill pull from GitHub; without it the build can hit GitHub's 60 requests/hour limit for unauthenticated calls
 
