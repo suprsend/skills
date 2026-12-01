@@ -12,13 +12,13 @@ For variants with `channel: "email"`.
 
 ## Custom headers
 
-`headers` is an optional array of up to 5 custom email headers, each a `name` / `value` pair. Use it for things the other fields can't express — most often `In-Reply-To` and `References`, so related emails thread together in Gmail and Outlook.
+`headers` is an optional array for email threading. Only two header names are allowed, each at most once: `In-Reply-To` and `References`. Set them so related emails thread together in Gmail and Outlook.
 
 {{schema-table (get email_schema "properties.headers.items")}}
 
-- `value` is a Handlebars string like `subject` (max 900 characters, single line). It isn't HTML, so use `\{{{ variable }}}`.
-- Header names must be unique (case-insensitive).
-- Reserved names are rejected as a variant error and block commit: `From`, `To`, `Cc`, `Bcc`, `Subject`, `Reply-To`, `Message-ID`, `MIME-Version`, `DKIM-Signature`, and any name starting with `List-Unsubscribe`, `Content-`, `SS-` or `X-SES`. Set sender, reply-to and subject through their own fields.
+- `value` is a Handlebars string like `subject` (max 900 characters, single line, not blank). It isn't HTML, so use `\{{{ variable }}}`.
+- `In-Reply-To` takes one message id in angle brackets. `References` takes one or more message ids in angle brackets, separated by spaces.
+- Any other header name fails schema validation. Set sender, reply-to and subject through their own fields.
 
 ```json
 "headers": [

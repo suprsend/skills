@@ -27,6 +27,7 @@ For variants with `channel: "webpush"`.
 | buttons | array | No |  |
 | extra_payload | object | No | extra payload. dict of key-value pairs |
 | ttl | any | No | push message time-to-live. Optional. Stored null when missing or empty. Send-time default is 1h when stored null |
+| urgency | string | No | push message urgency (RFC 8030 section 5.3). Static value only. |
 
 `header` (max 500 characters) and `body` (max 4000 characters) are required — longer values fail validation on save.
 
@@ -69,6 +70,16 @@ How long the push service keeps the notification for a browser that is offline. 
 ```
 
 Use a short TTL for time-sensitive pushes (OTP, live alerts) so a stale notification isn't delivered when the browser comes back online.
+
+### `urgency`
+
+Tells the push service how important the message is, so it can decide whether to wake a device that is saving battery. Optional; defaults to `normal`. It is a static value — Handlebars variables are not supported.
+
+- `low`
+- `normal`
+- `high`
+
+Use `high` only for time-sensitive pushes (OTP, calls, live alerts); use `low` for content that can wait, such as digests and promotions.
 
 ### URLs and special characters
 
