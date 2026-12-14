@@ -6,6 +6,15 @@
 
 ## Documentation
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # Delay
 
 > Use the delay node in SuprSend workflows to pause execution for a fixed, dynamic, or specific time before moving to the next step for reminders and follow ups.
@@ -70,6 +79,10 @@ Dynamic Interval & Timestamp must be passed as a JQ expression. Examples:
 
 * Timestamp at the parent level: `.timestamp`
 * If the dynamic interval is set as recipient property: `."$recipient".interval`
+
+> **Note:**
+>
+> **Disabling or deleting the workflow doesn't stop runs waiting in a delay.** Those runs are already scheduled and still send when the delay ends. This matters most for long delays of days or weeks. To stop them, cancel them with the [Cancel Workflow API](https://docs.suprsend.com/reference/cancel-workflow.md). It only finds runs started in the last 30 days, so runs in a longer delay can't be cancelled after that. See [Disabling a workflow](https://docs.suprsend.com/docs/design-workflow.md#disabling-a-workflow).
 
 ***
 

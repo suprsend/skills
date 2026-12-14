@@ -19,6 +19,15 @@ Send via one specific channel. Each uses a different `node_type`, and only `temp
 
 ### Documentation — Single Channel
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # Delivery- Single Channel
 
 > Configure single channel delivery nodes for email, SMS, WhatsApp, mobile push, web push, Slack, MS Teams and inbox messages in SuprSend workflows.
@@ -67,6 +76,15 @@ In the context of single-channel delivery, the success metric is utilized solely
 Sends across multiple channels simultaneously.
 
 ### Documentation — Multi-Channel
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 
 # Delivery- Multi-Channel
 
@@ -151,6 +169,15 @@ In the context of multi-channel delivery, the success metric is utilized solely 
 Sends sequentially across channels with delays until the user engages on one channel.
 
 ### Documentation — Smart Channel Routing
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 
 # Smart Channel Routing
 
