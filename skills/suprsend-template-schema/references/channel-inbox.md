@@ -134,6 +134,15 @@ Auto-expire/dismiss the inbox message after a duration or at an absolute time.
 
 ## Documentation
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # In-App Inbox
 
 > Design rich In-App Inbox notification cards in SuprSend with action buttons, avatars, pinning, expiry, tags, dynamic variables, and Handlebars personalization.

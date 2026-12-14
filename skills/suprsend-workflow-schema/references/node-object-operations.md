@@ -10,6 +10,15 @@
 
 ### Documentation
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # Subscribe to Object
 
 > Use the Subscribe to Object workflow node to dynamically add recipients or actors to an object subscription based on incoming events without custom APIs.
@@ -42,6 +51,15 @@ Subscription properties are the set of variables defining relationship between a
 **Schema `node_type`:** `objectoperation_removesubscription`
 
 ### Documentation
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 
 # Unsubscribe from Object
 

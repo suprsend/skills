@@ -185,6 +185,15 @@ Put links in a URL button rather than in the body: the static part is fixed at a
 
 ## Documentation
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # WhatsApp
 
 > Design WhatsApp notification templates with header, body, footer, and buttons - with Meta approval and a live conversation preview.
