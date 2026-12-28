@@ -8,6 +8,15 @@
 
 ## Documentation
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # Update User Profile
 
 > Use the update user profile node to set attributes, channels, or properties on a recipient inside a workflow based on events, conditions, or fetched data.

@@ -4,6 +4,15 @@
 
 ## Documentation
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # Time Window
 
 > Use the time window node to send notifications only within a date range or hours in the user's local timezone, ideal for working hours or weekend-only sends.

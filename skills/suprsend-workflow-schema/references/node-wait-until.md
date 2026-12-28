@@ -6,6 +6,15 @@
 
 ## Documentation
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # Wait Until
 
 > Use the wait until node to pause a workflow until a condition is met or a maximum duration elapses, ideal for delayed reminders and sequential flows.
@@ -83,6 +92,10 @@ Dynamic values are evaluated based on the data available at the node input along
 | **Actor** | Actor properties. In the case of an event trigger, `distinct_id` works as both actor and recipient. For an inline workflow trigger, it is the `distinct_id` in the actor object. | Add as `$actor.<property_key>` |
 | **Recipient** | Recipient properties. It is the `distinct_id` in your event trigger or the key value defined in [override recipient](https://docs.suprsend.com/docs/override-recipient-list.md) field. For an inline workflow trigger, it is the `distinct_id` in the recipient object. | Add as `$recipient.<property_key>` |
 | **Tenant** | Tenant properties. These include all properties of the `tenant_id` in your workflow trigger. | Add as `$tenant.<property_key>` |
+
+### Geofence dwell time
+
+Wait Until can wait for a `$GEOFENCE_EXITED` event after a `$GEOFENCE_ENTERED` trigger. This is useful for dwell-time use cases: trigger a workflow on geofence entry, add a Wait Until node that waits for the exit event, and send the notification only on the max-time branch (the user stayed inside for the full duration). See [Geofencing](https://docs.suprsend.com/docs/geofence.md) for a step-by-step recipe.
 
 ### Adding conditions on multiple events
 
@@ -170,8 +183,9 @@ Top-level `expression_v1` conditions are not supported in `branch_waituntil`.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | type | string | Yes |  |
-| event_name | string | Yes |  |
+| event_name | any | Yes | Event name to wait for. Reserved $GEOFENCE_ prefix allows only $GEOFENCE_ENTERED and $GEOFENCE_EXITED. |
 | event_conditions | array | No |  |
+| geofence_match | any | No |  |
 
 ### Delay condition (timeout) properties
 

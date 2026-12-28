@@ -65,6 +65,15 @@ Push content is not HTML, but `{{ }}` still HTML-escapes its output (`&` → `&a
 
 **Verified behaviour (overrides the docs below):** the scenario tables show URL variables like `{{product_image_url}}`. Use `{{{product_image_url}}}` in `image_url` and `action_url` so query strings aren't HTML-escaped.
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # iOS Push
 
 > Design iOS push notification templates in SuprSend with title, body, image, and deep link, previewed live on a lock screen mockup.
