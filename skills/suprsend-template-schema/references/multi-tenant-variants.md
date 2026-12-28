@@ -93,6 +93,15 @@ These are injected at send time as top-level variables — not nested under `$te
 - Scope a variant with its `tenant_id` (dashboard: **Tenant**) field, never with a `tenant_id` condition; the match is exact and sub-tenants don't inherit variants.
 - Set language with the variant's `locale` field; the recipient's locale comes from `$locale`, falling back to `$preferred_language`.
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # Tenant Templates
 
 > Serve tenant-specific notifications from one template — use brand variables for white-labelling logos and colors, or template variants for tenant-specific content, layout, and channels.

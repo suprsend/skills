@@ -118,6 +118,15 @@ NEVER mix Handlebars `{{ }}` and JSONNET in the same template.
 
 **Verified behaviour (overrides the docs below):** Text mode is sent as `plain_text`, so no mrkdwn, mentions or links. Only the `blocks` key of the JSONNET output is sent. Invalid blocks fail the send with `invalid_blocks`; they are not truncated or silently dropped.
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.suprsend.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+
 # Slack
 
 > Design Slack notification templates in SuprSend using the Text editor for plain messages or the JSONNET editor for rich Block Kit layouts with live preview.

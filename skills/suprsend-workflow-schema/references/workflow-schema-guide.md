@@ -34,7 +34,8 @@ A workflow JSON has top-level metadata and a `tree` containing an array of `node
 | description | string \| null | No | Workflow description |
 | category | string | Yes | Preference category slug |
 | trigger_type | string | Yes | trigger type |
-| trigger_events | array \| null | No | Array of event names that can trigger this workflow |
+| trigger_events | array \| null | No | Array of event names that can trigger this workflow. $GEOFENCE_ENTERED and $GEOFENCE_EXITED each must be the only event, and geofence_match is then required. No other name may start with $GEOFENCE_. |
+| geofence_match | any | No |  |
 | tags | array \| null | No | optional tags for workflow |
 | ratelimit | object \| null | No | ratelimit for a workflow/recipient. [count=2 in window=30d] |
 | conditions | array \| null | No | trigger workflow only if these conditions satisfy |
